@@ -1,15 +1,14 @@
 
-
 pipeline {
     agent any
 
     environment {
-        AWS_REGION = 'ap-south-2'
-        ECR_REGISTRY = '327973843771.dkr.ecr.ap-south-2.amazonaws.com'
+        AWS_REGION     = 'ap-south-2'
+        ECR_REGISTRY   = '327973843771.dkr.ecr.ap-south-2.amazonaws.com'
         ECR_REPOSITORY = 'hmsci-app'
-        IMAGE_TAG = 'latest'
-        EC2_HOST = '18.61.154.7'
-        DOCKER_CONFIG = 'C:\\ProgramData\\Jenkins\\.docker-ecr'
+        IMAGE_TAG      = 'latest'
+        EC2_HOST       = '18.61.154.7'
+        DOCKER_CONFIG  = 'C:\\ProgramData\\Jenkins\\.docker-ecr'
     }
 
     stages {
@@ -33,8 +32,23 @@ pipeline {
 
         stage('Prepare Docker Credentials') {
             steps {
-                bat 'if not exist "%DOCKER_CONFIG%" mkdir "%DOCKER_CONFIG%"'
-                bat 'aws sts get-caller-identity'
+                bat '''
+                    if not exist "%DOCKER_CONFIG%" mkdir "%DOCKER_CONFIG%"
+
+                    (
+                        echo {
+                        echo   "credHelpers": {
+                        echo     "327973843771.dkr.ecr.ap-south-2.amazonaws.com": "ecr-login"
+                        echo   }
+                        echo }
+                    ) > "%DOCKER_CONFIG%\\config.json"
+
+                    type "%DOCKER_CONFIG%\\config.json"
+
+                    where docker-credential-ecr-login
+
+                    aws sts get-caller-identity
+                '''
             }
         }
 
