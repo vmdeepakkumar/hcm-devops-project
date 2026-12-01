@@ -8,7 +8,7 @@ pipeline {
         ECR_REGISTRY = '327973843771.dkr.ecr.ap-south-2.amazonaws.com'
         ECR_REPOSITORY = 'hmsci-app'
         IMAGE_TAG = 'latest'
-        EC2_HOST = '18.61.202.214'
+        EC2_HOST = '18.61.154.7'
         DOCKER_CONFIG = 'C:\\ProgramData\\Jenkins\\.docker-ecr'
     }
 
